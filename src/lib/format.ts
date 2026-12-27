@@ -26,8 +26,11 @@ export function formatMoney(value: number | string | null | undefined): string {
 }
 
 export function formatHours(seconds: number | null | undefined): string {
-  const total = Number(seconds ?? 0);
+  const total = Math.max(0, Math.round(Number(seconds ?? 0)));
+  if (total === 0) return '0 د';
+  if (total < 60) return `${total} ث`;
   const hours = Math.floor(total / 3600);
   const minutes = Math.round((total % 3600) / 60);
+  if (hours === 0) return `${minutes} د`;
   return `${hours} س ${minutes} د`;
 }
