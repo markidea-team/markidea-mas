@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --font-sans: 'Alexandria', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   --brand: #2455d6;
   --page: #f6f8fb;
   --card: #ffffff;
