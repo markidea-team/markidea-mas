@@ -90,10 +90,10 @@ export default function Topbar({
       </form>
 
       <div className="flex items-center gap-2 border-s border-[var(--line)] ps-3">
-        <div className="hidden text-end sm:block">
-          <p className="text-sm font-semibold leading-tight">{username}</p>
+        <Link href="/account" className="hidden text-end sm:block">
+          <p className="text-sm font-semibold leading-tight hover:underline">{username}</p>
           <p className="text-xs text-ink-2">{roleLabel}</p>
-        </div>
+        </Link>
         <form action={signOut}>
           <button
             type="submit"
