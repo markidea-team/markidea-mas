@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #2455d6;
+  --page: #f6f8fb;
+  --card: #ffffff;
+  --line: #e6eaf1;
+  --text: #1b2430;
+  --text-2: #5b6673;
+}
+
+.dark {
+  --brand: #6488fb;
+  --page: #10151d;
+  --card: #171e28;
+  --line: #26303d;
+  --text: #e8edf5;
+  --text-2: #98a4b3;
+}
+
+html, body {
+  background: var(--page);
+  color: var(--text);
+}
+
+body {
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.hairline { border-color: var(--line); }
+
+.field {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  padding: 0.7rem 0.85rem;
+  outline: none;
+}
+.field:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(36, 85, 214, 0.15); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  padding: 0.65rem 1.1rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-ghost { background: transparent; color: var(--text-2); border-color: var(--line); }
+.btn-ghost:hover { color: var(--text); }
