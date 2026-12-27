@@ -48,7 +48,7 @@ export default async function TaskPage({
   const [{ data: statuses }, { data: assignees }, { data: comments }, { data: files }, { data: logs }, { data: openLog }, { data: people }, { data: clients }] =
     await Promise.all([
       supabase.from('task_statuses').select('key, name_ar').eq('is_active', true).order('sort_order'),
-      supabase.from('task_assignees').select('user_id, is_primary, users(full_name, username)').eq('task_id', task.id),
+      supabase.from('task_assignees').select('user_id, is_primary, users!task_assignees_user_id_fkey(full_name, username)').eq('task_id', task.id),
       supabase
         .from('task_comments')
         .select('id, body, created_at, users(full_name)')
@@ -64,7 +64,7 @@ export default async function TaskPage({
         .order('created_at', { ascending: false }),
       supabase
         .from('task_time_logs')
-        .select('id, started_at, ended_at, duration_seconds, source, adjustment_reason, users(full_name)')
+        .select('id, started_at, ended_at, duration_seconds, source, adjustment_reason, users!task_time_logs_user_id_fkey(full_name)')
         .eq('task_id', task.id)
         .order('started_at', { ascending: false })
         .limit(50),
@@ -94,6 +94,7 @@ export default async function TaskPage({
   );
 
   const assignedIds = new Set((assignees ?? []).map((row) => row.user_id));
+  const isAssignee = assignedIds.has(user.id);
 
   return (
     <div className="space-y-5">
@@ -160,12 +161,14 @@ export default async function TaskPage({
                   روح للمهمة الشغالة
                 </Link>
               </div>
-            ) : (
+            ) : isAssignee ? (
               <form action={startTimerAction} className="flex flex-wrap items-center gap-3">
                 <input type="hidden" name="task_id" value={task.id} />
                 <button type="submit" className="btn btn-primary">ابدأ المهمة</button>
                 <span className="text-xs text-ink-3">الجلسة بتتسجل بتوقيتها في الداتابيز، ومفيش تايمرين مع بعض.</span>
               </form>
+            ) : (
+              <p className="text-sm text-ink-2">التايمر بيتفعّل للمسندين للمهمة بس. اطلب من مديرك يسندك، أو سجّل وقت يدوي من تحت.</p>
             )}
           </div>
 

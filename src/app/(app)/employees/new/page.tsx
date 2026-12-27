@@ -39,7 +39,7 @@ export default async function NewEmployeePage({ searchParams }: { searchParams: 
             <input name="username" required dir="ltr" pattern="[a-z0-9._-]{3,32}" className="field" />
           </Field>
           <Field label="كلمة المرور" hint="١٢ حرف على الأقل. الموظف بيغيّرها أول دخول.">
-            <input name="password" type="text" required minLength={12} dir="ltr" className="field" />
+            <input name="password" type="password" required minLength={12} dir="ltr" autoComplete="new-password" className="field" />
           </Field>
           <Field label="الدور">
             <select name="role_key" defaultValue="employee" className="field">

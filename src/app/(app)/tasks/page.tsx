@@ -45,7 +45,7 @@ export default async function TasksPage({
   let query = supabase
     .from('tasks')
     .select(
-      'id, title, status_key, priority, deadline, created_at, clients(company_name, name), task_assignees(users(full_name))'
+      'id, title, status_key, priority, deadline, created_at, clients(company_name, name), task_assignees(users!task_assignees_user_id_fkey(full_name))'
     )
     .is('deleted_at', null)
     .order('deadline', { ascending: true, nullsFirst: false })
