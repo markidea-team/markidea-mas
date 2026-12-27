@@ -50,7 +50,7 @@ const dictionaries = {
     darkMode: 'ليلي',
     language: 'English',
     you: 'حسابك',
-    shellNotice: 'النسخة دي أساس شغال: الدخول، الأدوار، والقراءة من قاعدة البيانات. شاشات الإضافة والتعديل بتيجي في المرحلة الأولى.'
+    shellNotice: 'ده ملخص سريع لحالة الوكالة النهاردة: العملاء والموظفين والمهام وساعات الشغل، كلها لايف من قاعدة البيانات.'
   },
   en: {
     appName: 'Markidea',
@@ -97,7 +97,7 @@ const dictionaries = {
     darkMode: 'Dark',
     language: 'العربية',
     you: 'Your account',
-    shellNotice: 'This build is the working base: sign-in, roles and live reads from the database. Create and edit screens arrive in phase 1.'
+    shellNotice: 'A quick read on the agency today: clients, team, tasks and tracked hours, live from the database.'
   }
 } as const;
 
